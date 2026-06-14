@@ -8,7 +8,7 @@ import (
 	"syscall"
 
 	"github.com/charmbracelet/fang"
-	"github.com/tamnd/paperreview-cli-cli/cli"
+	"github.com/tamnd/paperreview-cli/cli"
 )
 
 func main() {
