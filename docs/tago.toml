@@ -1,0 +1,10 @@
+title       = "paperreview"
+baseURL     = "https://paperreview-cli-cli.tamnd.com/"
+description = "Get AI reviews of research papers from paperreview.ai"
+contentDir  = "content"
+outputDir   = "public"
+theme       = "tago-doks"
+syntaxHighlight = "true"
+
+[params]
+github = "https://github.com/tamnd/paperreview-cli-cli"
