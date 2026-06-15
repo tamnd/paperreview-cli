@@ -64,11 +64,31 @@ func (c *Client) Review(ctx context.Context, token string) (*ReviewResult, error
 	if err != nil {
 		return nil, err
 	}
-	var r ReviewResult
-	if err := json.Unmarshal(b, &r); err != nil {
+	// Use an intermediate struct because the API may return score as a number.
+	var raw struct {
+		Token   string `json:"token"`
+		Status  string `json:"status"`
+		Title   string `json:"title"`
+		Summary string `json:"summary"`
+		Score   any    `json:"score"`
+	}
+	if err := json.Unmarshal(b, &raw); err != nil {
 		return nil, fmt.Errorf("decode review: %w", err)
 	}
-	return &r, nil
+	score := ""
+	switch v := raw.Score.(type) {
+	case string:
+		score = v
+	case float64:
+		score = fmt.Sprintf("%g", v)
+	}
+	return &ReviewResult{
+		Token:   raw.Token,
+		Status:  raw.Status,
+		Title:   raw.Title,
+		Summary: raw.Summary,
+		Score:   score,
+	}, nil
 }
 
 // Submit submits a paper URL for AI review.
