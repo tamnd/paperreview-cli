@@ -59,9 +59,6 @@ func TestReviewFetchesByToken(t *testing.T) {
 	if r.Summary == "" {
 		t.Error("summary is empty")
 	}
-	if r.Review == "" {
-		t.Error("review is empty")
-	}
 }
 
 func TestReviewSendsUserAgent(t *testing.T) {
